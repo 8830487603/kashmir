@@ -1,0 +1,121 @@
+:root{
+  --ice:#e8f4ff; --deep:#0b1f33; --blue:#2f8fe0; --accent:#ffb703;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;color:var(--ice);
+  background:linear-gradient(180deg,#0b1f33 0%,#12385c 55%,#0b1f33 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* ---------- Welcome ---------- */
+#welcome{
+  position:relative;height:100vh;min-height:520px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(rgba(5,15,30,.35),rgba(5,15,30,.55)),url('assets/welcome-bg.jpg') center 35%/cover no-repeat;
+  padding:0 20px;
+}
+.welcome-text{animation:slowIn 3.5s ease both}
+.welcome-text .small{letter-spacing:.35em;text-transform:uppercase;font-size:.85rem;opacity:.9;animation:slowIn 2s ease both}
+h1{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(2.6rem,9vw,6.5rem);line-height:1.05;margin:10px 0;
+  text-shadow:0 6px 30px rgba(0,0,0,.6);
+}
+h1 span{color:#fff;display:block;background:linear-gradient(90deg,#fff,#9fd3ff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:shine 5s linear infinite}
+.sub{font-size:1.2rem;opacity:.95;animation:slowIn 5s ease both}
+@keyframes slowIn{from{opacity:0;transform:translateY(30px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes shine{to{background-position:200%}}
+.scroll-hint{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:.9rem;letter-spacing:.2em;animation:bob 2s ease-in-out infinite, slowIn 6s ease both}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* ---------- Menu ---------- */
+#menu{padding:90px 20px 60px;max-width:1100px;margin:0 auto;min-height:100vh}
+.menu-title{
+  font-family:'Playfair Display',serif;text-align:center;
+  font-size:clamp(1.8rem,5vw,3rem);margin-bottom:45px;
+}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{
+  font-family:inherit;color:inherit;cursor:pointer;text-align:left;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-radius:22px;padding:28px 24px;
+  display:flex;flex-direction:column;gap:8px;
+  opacity:0;transform:translateY(50px);
+  transition:transform .35s,background .35s,box-shadow .35s,opacity .8s;
+}
+.card.show{opacity:1;transform:none}
+.card:hover{transform:translateY(-8px) scale(1.02);background:rgba(255,255,255,.16);box-shadow:0 15px 40px rgba(47,143,224,.35)}
+.card .ico{font-size:2.6rem}
+.card b{font-size:1.3rem}
+.card small{opacity:.75;font-size:.9rem}
+
+/* ---------- Footer ---------- */
+footer{padding:70px 20px 90px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+footer h2{
+  font-weight:800;font-size:clamp(2rem,7vw,4.5rem);
+  text-shadow:0 0 25px rgba(255,120,150,.55);
+  animation:pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.credit{margin-top:22px;font-size:1.05rem;letter-spacing:.08em;opacity:.9}
+.credit + .credit{margin-top:8px}
+.credit b{color:var(--accent)}
+#musicBtn{
+  position:fixed;right:16px;bottom:16px;z-index:300;width:48px;height:48px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(11,31,51,.75);color:#fff;
+  font-size:1.3rem;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+#musicBtn:hover{background:rgba(47,143,224,.8)}
+
+/* ---------- Train animation ---------- */
+#train{
+  position:fixed;top:45%;left:-100%;font-size:4rem;white-space:nowrap;z-index:200;
+  pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));
+}
+#train.go{animation:chug 2.4s ease-in forwards}
+@keyframes chug{from{left:-60%}to{left:120%}}
+
+/* ---------- Modal ---------- */
+#modal{
+  position:fixed;inset:0;z-index:100;background:rgba(3,10,20,.82);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  animation:fade .35s ease;
+}
+#modal.hidden{display:none}
+@keyframes fade{from{opacity:0}}
+.modal-box{
+  position:relative;width:min(960px,100%);max-height:92vh;overflow:auto;
+  background:linear-gradient(160deg,#10304f,#0b1f33);
+  border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:34px 26px 28px;
+  animation:pop .4s cubic-bezier(.2,1.3,.4,1);
+}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.15);color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer;z-index:2}
+.close:hover{background:rgba(255,255,255,.3)}
+.modal-box h3{font-family:'Playfair Display',serif;font-size:1.9rem;margin-bottom:14px;text-align:center}
+.modal-box p{text-align:center;opacity:.9;line-height:1.6}
+.big{font-size:3.5rem;text-align:center;margin:10px 0}
+.route{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
+.route span{background:rgba(255,255,255,.12);padding:8px 16px;border-radius:999px;font-weight:500}
+.route i{font-style:normal;align-self:center}
+.btn{
+  font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;
+  border:0;border-radius:14px;padding:13px 30px;color:#fff;background:var(--blue);
+  text-decoration:none;display:inline-block;transition:transform .2s,background .2s;
+}
+.btn:hover{transform:scale(1.07)}
+.btn.no{background:#c0392b}
+.btn.alt{background:rgba(255,255,255,.15)}
+.btn-row{display:flex;gap:16px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.btn-row.swap{flex-direction:row-reverse}
+.pdf{width:100%;height:70vh;border:0;border-radius:14px;background:#fff;margin-top:12px}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:6px;flex-wrap:wrap}
+.tab.active{background:var(--accent);color:#111}
+.note{font-size:.85rem;opacity:.7;margin-top:12px}
+.kharcha{width:100%;border-radius:14px;margin-top:10px;background:#fff}
+.warn{color:var(--accent);font-weight:700;font-size:1.25rem}

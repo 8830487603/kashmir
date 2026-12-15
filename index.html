@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Kashmir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Snow / blizzard canvas (falls over the whole website) -->
+<canvas id="snow"></canvas>
+
+<!-- ============ WELCOME ============ -->
+<section id="welcome">
+  <div class="welcome-text">
+    <h1>Welcome to <span>Kashmir</span></h1>
+    <p class="sub">Paradise on Earth ❄️</p>
+  </div>
+  <div class="scroll-hint">scroll down ↓</div>
+</section>
+
+<!-- ============ MENU ============ -->
+<main id="menu">
+  <h2 class="menu-title">What do you want to see?</h2>
+  <div class="cards">
+    <button class="card" data-open="train"><span class="ico">🚆</span><b>Train Tickets</b><small>Goa → Delhi → Jammu → Ludhiana → Goa</small></button>
+    <button class="card" data-open="package"><span class="ico">📦</span><b>Our Package</b><small>Mr. Alwaz Shaikh</small></button>
+    <button class="card" data-open="money"><span class="ico">💸</span><b>Money Spending</b><small>How much is the trip costing?</small></button>
+    <button class="card" data-open="gondola"><span class="ico">🚡</span><b>Gondola Tickets</b><small>Gulmarg → Apharwat</small></button>
+    <button class="card" data-open="photos"><span class="ico">📸</span><b>Upload Pics</b><small>Drop your photos in the drive</small></button>
+    <button class="card" data-open="rates"><span class="ico">📋</span><b>Instructions</b><small>Gulmarg &amp; Pahalgam rate lists</small></button>
+  </div>
+</main>
+
+<footer>
+  <h2>Thank you Mayur bhai for your contribution 🤗</h2>
+  <p class="credit">Sound by <b>Hazehub.exp</b></p>
+  <p class="credit">Powered by <b>BETA.C</b></p>
+</footer>
+
+<!-- Background music (plays throughout the website) -->
+<audio id="bgm" src="assets/background-music.mp3" loop preload="auto"></audio>
+<button id="musicBtn" aria-label="Toggle music">🔊</button>
+
+<!-- Train that crosses the screen -->
+<div id="train" aria-hidden="true">🚂🚃🚃🚃🚃</div>
+
+<!-- ============ MODAL ============ -->
+<div id="modal" class="hidden">
+  <div class="modal-box">
+    <button class="close" id="closeModal" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
